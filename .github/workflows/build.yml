@@ -14,7 +14,7 @@ on:
         required: true
       decrypted_ipa_url:
         description: "Direct URL of an X IPA"
-        default: "https://mesfichiers.org/?6xq6jxeqktssi2xap48o"
+        default: "https://mesfichiers.org/?4h1z03ge3ncwt9tlbsi6"
         required: true
         type: string
       deploy_format:
