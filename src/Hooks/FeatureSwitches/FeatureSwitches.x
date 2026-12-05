@@ -116,6 +116,22 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %end
 
+// TEST: newer Swift modules (e.g. XChat's ChatFeatures) read switches through
+// XFeatureSwitches.FeatureSwitchStore, which doesn't go through TFSFeatureSwitches.
+%hook _TtC16XFeatureSwitches18FeatureSwitchStore
+
+- (BOOL)boolForKey:(NSString*)key {
+    NSNumber* override = FeatureSwitchOverrideValueForKey(key);
+    return override ? override.boolValue : %orig;
+}
+
+- (BOOL)boolForKey:(NSString*)key defaultValue:(BOOL)defaultValue {
+    NSNumber* override = FeatureSwitchOverrideValueForKey(key);
+    return override ? override.boolValue : %orig;
+}
+
+%end
+
 // MARK: - Typed feature switch accessors
 
 %hook TFSAccountFeatureSwitches
