@@ -56,6 +56,12 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             ],
                              @NO),
 
+            // TEST: force XChat's native (Swift/Rust) stack instead of the Kotlin one
+            BHTFixedSwitches(@[
+                @"ios_dm_dash_native_rewrite_enabled",
+            ],
+                             @YES),
+
             // Grok translations
             BHTFixedSwitches(@[
                 @"grok_translations_bio_inline_translation_is_enabled",
